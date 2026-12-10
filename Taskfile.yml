@@ -10,7 +10,7 @@ tasks:
     cmds:
       - docker build -t atomdev -f dev.Dockerfile .
 
-  enter-devcontainer:
+  enter-dev-container:
     desc: Run a Docker container for the development container
     cmds:
       - docker run -it --rm  --user $(id -u):$(id -g) -v $(pwd):/atom/src -e HOME=/atom/src/devhome --entrypoint=/bin/sh atomdev
@@ -36,7 +36,11 @@ tasks:
       - docker run -it --rm -e OUT_USER=$(id -u) -e OUT_GROUP=$(id -g) -v $(pwd):/atom/src:ro -v $(pwd)/build:/build --entrypoint=/bin/bash atom:latest -c "./tools/build-release.sh"
 
   debug-release-file:
-    desc: Perform a normal release build
+    desc: Debug a release build
     cmds:
       - docker run -t --rm -e OUT_USER=$(id -u) -e OUT_GROUP=$(id -g) -v $(pwd):/atom/src:ro -v $(pwd)/build:/build --entrypoint=/bin/bash atom:latest
 
+  do-release:
+    desc: Release latest package
+    cmds:
+      - ./tools/release.sh
