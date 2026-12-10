@@ -16,7 +16,7 @@
 /log/
 /sf
 /build/
-
+.idea
 # Symlinks or dirctories are possible
 /downloads
 /uploads
